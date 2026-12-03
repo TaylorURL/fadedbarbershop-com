@@ -5,9 +5,8 @@ import { readFileSync } from 'node:fs';
 
 const { version } = JSON.parse(readFileSync('./package.json', 'utf8'));
 
-// The server build only needs the module graph; copying public/ into
-// node_modules/.faded-ssr duplicates every asset and puts build output in front
-// of every file audit.
+// The server build needs only the module graph; copying public/ into it duplicates
+// every asset.
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   build: {

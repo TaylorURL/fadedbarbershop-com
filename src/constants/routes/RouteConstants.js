@@ -1,8 +1,7 @@
 import { ROUTES } from '@constants/shops/ShopConstants.js';
 
-// One table, two consumers: the client wraps each loader in lazy() so a route
-// arrives on request, and the server build awaits them so prerendered HTML holds
-// the real page rather than a placeholder.
+// The client wraps each loader in lazy(); the server build awaits them so prerendered
+// HTML holds the real page, not a placeholder.
 export const ROUTE_TABLE = [
   { path: ROUTES.services, load: () => import('@views/services/ServicesView.jsx') },
   { path: ROUTES.shop, load: () => import('@views/shops/ShopView.jsx') },

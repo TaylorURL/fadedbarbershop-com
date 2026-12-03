@@ -62,12 +62,8 @@ const liftPreloads = (body) => {
   };
 };
 
-// Replaces the entry's script tag with a low-priority preload and a boot script
-// that imports the bundle one frame after first paint, so a slow phone paints first.
-// Never retry the import or add a query: the browser caches the failure, and a
-// query loads a second copy. Retry with XMLHttpRequest, which the reporter ignores.
-// Then reload once on the flag the route chunks share. The flag clears only after
-// 10 s of working page: clearing it when the bundle arrives loops.
+// Never retry import() or add a query: the browser caches the failure and a query loads a copy.
+// The reload flag clears only after 10 s of working page; clearing it on arrival loops.
 const STABLE_MS = 10000;
 const ASKS = 3;
 const BACKOFF_MS = 300;
