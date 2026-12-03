@@ -1,5 +1,5 @@
-import { GALLERY } from '@constants/gallery/GalleryConstants.js';
-import FadeSpecimen from '@components/gallery/FadeSpecimen.jsx';
+import { GALLERY } from '@constants/galleries/GalleryConstants.js';
+import FadeSpecimen from '@components/galleries/FadeSpecimen.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function Gallery({ limit = GALLERY.length }) {

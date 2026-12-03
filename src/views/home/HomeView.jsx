@@ -5,7 +5,7 @@ import Hero from '@views/home/parts/Hero.jsx';
 import Rule from '@components/shop/Rule.jsx';
 import ServiceList from '@components/services/ServiceList.jsx';
 import ReviewWall from '@components/reviews/ReviewWall.jsx';
-import Gallery from '@components/gallery/Gallery.jsx';
+import Gallery from '@components/galleries/Gallery.jsx';
 import Figures from '@components/reviews/Figures.jsx';
 import VisitBlock from '@components/visits/VisitBlock.jsx';
 import ShaveHeading from '@components/page-bands/ShaveHeading.jsx';

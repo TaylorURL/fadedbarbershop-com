@@ -1,7 +1,7 @@
 import { SHOP } from '@constants/shop/ShopConstants.js';
 import PageHead from '@components/page-bands/PageHead.jsx';
 import ServiceList from '@components/services/ServiceList.jsx';
-import Gallery from '@components/gallery/Gallery.jsx';
+import Gallery from '@components/galleries/Gallery.jsx';
 import ShaveHeading from '@components/page-bands/ShaveHeading.jsx';
 import BookLink from '@components/booking/BookLink.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
