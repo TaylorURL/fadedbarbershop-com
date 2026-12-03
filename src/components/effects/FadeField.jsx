@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { field } from '@app/context/fields/FieldContext.js';
-import GPUService from '@app/services/graphics/GPUService.js';
+import drawsInSoftware from '@app/services/graphics/GPUService.js';
 
 // Coarse on purpose: bilinear sampling makes a low grid look like a soft clipper
 // path, and it is uploaded every frame.
@@ -162,7 +162,7 @@ export default function FadeField({ markSelector = '[data-fade-mark]' }) {
     if (!canvas) return;
     // Software WebGL would draw every frame on the main thread and hold up the
     // first paint, so those machines keep the flat background.
-    if (GPUService()) return;
+    if (drawsInSoftware()) return;
 
     const gl = canvas.getContext('webgl', {
       alpha: false,

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { field } from '@app/context/fields/FieldContext.js';
-import GPUService from '@app/services/graphics/GPUService.js';
+import drawsInSoftware from '@app/services/graphics/GPUService.js';
 import { drawStrand, makeStrand, stepStrand } from '@app/models/hair/HairStrand.js';
 
 const MAX = 260;
@@ -14,7 +14,7 @@ export default function HairLayer() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Two full-window canvases redrawn every frame are too slow without a GPU,
     // so a machine drawing in software gets the reduced-motion still page.
-    if (GPUService()) return;
+    if (drawsInSoftware()) return;
     const far = farRef.current;
     const near = nearRef.current;
     if (!far || !near) return;

@@ -4,7 +4,7 @@ const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i
 
 let verdict = null;
 
-export default function GPUService() {
+export default function drawsInSoftware() {
   if (verdict !== null) return verdict;
   if (typeof document === 'undefined') return false;
   const probe = document.createElement('canvas');
