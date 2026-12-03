@@ -16,9 +16,8 @@ import RouteBoundary from '@components/routing/RouteBoundary.jsx';
 import { loadChunk } from '@app/utils/loading/ChunkRecoveryUtility.js';
 import HomeView from '@views/home/HomeView.jsx';
 
-// The home page ships in the first bundle because it is the page almost everyone
-// lands on. The rest arrive on request, through the wrapper that has somewhere
-// to go when one of them does not.
+// Home ships in the first bundle because almost everyone lands there; the rest load on
+// request through a wrapper that recovers when one fails.
 const LAZY = ROUTE_TABLE.map((r) => ({
   path: r.path,
   Component: lazy(() => loadChunk(r.load)),

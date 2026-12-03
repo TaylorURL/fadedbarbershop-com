@@ -10,10 +10,11 @@ const entry = pathToFileURL(join(process.cwd(), 'node_modules/.faded-ssr/EntrySe
 // cannot know a route's chunk exists until the entry has parsed.
 const manifest = JSON.parse(readFileSync(join(DIST, '.vite/manifest.json'), 'utf8'));
 const chunkFor = (route) => {
+  const view = `/${route.slice(1).replace(/^./, (c) => c.toUpperCase())}View.jsx`;
   const key =
     route === '/'
       ? null
-      : `src/views/${route.slice(1)}/${route.slice(1).replace(/^./, (c) => c.toUpperCase())}View.jsx`;
+      : Object.keys(manifest).find((k) => k.startsWith('src/views/') && k.endsWith(view));
   const hits = new Set();
   const walk = (name) => {
     const e = manifest[name];
@@ -61,12 +62,8 @@ const liftPreloads = (body) => {
   };
 };
 
-// Replaces the entry's script tag with a low-priority preload and a boot script
-// that imports the bundle one frame after first paint, so a slow phone paints first.
-// Never retry the import or add a query: the browser caches the failure, and a
-// query loads a second copy. Retry with XMLHttpRequest, which the reporter ignores.
-// Then reload once on the flag the route chunks share. The flag clears only after
-// 10 s of working page: clearing it when the bundle arrives loops.
+// Never retry import() or add a query: the browser caches the failure and a query loads a copy.
+// The reload flag clears only after 10 s of working page; clearing it on arrival loops.
 const STABLE_MS = 10000;
 const ASKS = 3;
 const BACKOFF_MS = 300;
