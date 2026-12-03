@@ -9,7 +9,7 @@ const TONES = [
   [140, 132, 124],
 ];
 
-export function makeStrand(x, y, scale, now) {
+function makeStrand(x, y, scale, now) {
   const len = (9 + Math.random() * 40) * scale;
   return {
     x,
@@ -30,7 +30,7 @@ export function makeStrand(x, y, scale, now) {
   };
 }
 
-export function stepStrand(s, dt) {
+function stepStrand(s, dt) {
   s.vy += 0.011 * (dt / 16);
   s.flutterPhase += s.flutterRate * dt;
   s.x += (s.vx + Math.sin(s.flutterPhase) * s.flutterAmp) * (dt / 16);
@@ -38,7 +38,7 @@ export function stepStrand(s, dt) {
   s.rot += s.rotV * (dt / 16);
 }
 
-export function drawStrand(ctx, s, age, life) {
+function drawStrand(ctx, s, age, life) {
   const fade = age > life * 0.7 ? 1 - (age - life * 0.7) / (life * 0.3) : 1;
   if (fade <= 0) return;
 
@@ -81,3 +81,5 @@ export function drawStrand(ctx, s, age, life) {
   ctx.strokeStyle = `rgba(232,225,213,${s.gloss * fade * 0.5})`;
   ctx.stroke();
 }
+
+export const HairStrand = { make: makeStrand, step: stepStrand, draw: drawStrand };

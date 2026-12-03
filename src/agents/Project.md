@@ -13,7 +13,7 @@ Static React site for faded-barbershop.com. Vercel builds `main` on every merge.
 
 - `FadeField.jsx` is one fragment shader. Scrolling moves only the guard (how far down each strand still stands). Never change strand geometry with scroll: shifting a noise frequency mid-scroll makes the whole field warp.
 - The shave grid is coarse and sampled with bilinear filtering. Keep it low-res: it is uploaded every frame.
-- Falling hair is Canvas 2D in `HairLayer.jsx`, using the strand helpers in `src/utils/hair/HairStrandUtility.js`.
+- Falling hair is Canvas 2D in `HairLayer.jsx`, using the strand model in `src/models/hair/HairStrand.js`.
 - Components write shared state in `src/context/fields/FieldContext.js` and the shader reads it each frame, so nothing re-renders to move the hair.
 - `src/services/graphics/GPUService.js` gives machines with software WebGL the flat background and still hair, because the shader would run on the main thread there.
 

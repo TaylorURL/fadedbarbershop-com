@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { FieldContext } from '@app/context/fields/FieldContext.js';
 import drawsInSoftware from '@app/services/graphics/GPUService.js';
-import { drawStrand, makeStrand, stepStrand } from '@app/utils/hair/HairStrandUtility.js';
+import { HairStrand } from '@app/models/hair/HairStrand.js';
 
 const MAX = 260;
 const LIFE = 1750;
@@ -50,7 +50,7 @@ export default function HairLayer() {
       py = e.clientY;
       if (travel > 130 && live.length < MAX) {
         travel = 0;
-        const s = makeStrand(
+        const s = HairStrand.make(
           px + (Math.random() - 0.5) * 14,
           py + (Math.random() - 0.5) * 10,
           Math.random() < 0.3 ? 1 : 0.6,
@@ -74,7 +74,7 @@ export default function HairLayer() {
         const batch = Math.min(12, Math.round((dt / 16) * 8));
         for (let i = 0; i < batch && live.length < MAX; i += 1) {
           const nearField = Math.random() < 0.32;
-          const s = makeStrand(
+          const s = HairStrand.make(
             Math.random() * window.innerWidth,
             bladeY + (Math.random() - 0.5) * 26,
             nearField ? 1 : 0.62,
@@ -107,8 +107,8 @@ export default function HairLayer() {
           live.splice(i, 1);
           continue;
         }
-        stepStrand(s, dt);
-        drawStrand(s.near ? nctx : fctx, s, age, LIFE);
+        HairStrand.step(s, dt);
+        HairStrand.draw(s.near ? nctx : fctx, s, age, LIFE);
       }
 
       raf = requestAnimationFrame(tick);
@@ -127,7 +127,7 @@ export default function HairLayer() {
     const onDown = (e) => {
       const now = performance.now();
       for (let i = 0; i < 4 && live.length < MAX; i += 1) {
-        const s = makeStrand(
+        const s = HairStrand.make(
           e.clientX + (Math.random() - 0.5) * 22,
           e.clientY + (Math.random() - 0.5) * 16,
           Math.random() < 0.4 ? 1 : 0.6,
