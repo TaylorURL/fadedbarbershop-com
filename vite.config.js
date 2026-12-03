@@ -24,12 +24,11 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   resolve: {
     alias: {
-      '@app': fileURLToPath(new URL('./src/app', import.meta.url)),
-      '@components': fileURLToPath(new URL('./src/app/components', import.meta.url)),
-      '@sections': fileURLToPath(new URL('./src/app/sections', import.meta.url)),
-      '@views': fileURLToPath(new URL('./src/app/views', import.meta.url)),
-      '@constants': fileURLToPath(new URL('./src/app/constants', import.meta.url)),
-      '@hooks': fileURLToPath(new URL('./src/app/hooks', import.meta.url)),
+      '@app': fileURLToPath(new URL('./src', import.meta.url)),
+      '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
+      '@views': fileURLToPath(new URL('./src/views', import.meta.url)),
+      '@constants': fileURLToPath(new URL('./src/constants', import.meta.url)),
+      '@hooks': fileURLToPath(new URL('./src/hooks', import.meta.url)),
     },
   },
 }));

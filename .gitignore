@@ -1,7 +1,5 @@
 
 !.env.example
-!supabase/migrations/*.sql
-# Database migrations are code, not dumps — they ride along.
 # Secrets and local tooling state — never commit
 *.iml
 *.local

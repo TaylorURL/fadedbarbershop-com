@@ -120,10 +120,8 @@
         var endpoint = 'https://sunday.tail1f78d7.ts.net/report';
         var site = 'Faded Barber Shop';
         var sent = 0;
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Each error is reported first and hidden from the console second, so the
+        // report goes out even if hiding it fails. `?console=on` shows them again.
         var loud = false;
         var held = [];
         try {
@@ -133,10 +131,8 @@
             localStorage.removeItem('reporter-console');
           loud = localStorage.getItem('reporter-console') === '1';
         } catch (ignored) {}
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in its
-        // stack. A stack naming only extension scripts describes the visitor's
-        // browser; one carrying a single site frame is the site's.
+        // A stack that names only browser-extension scripts is the visitor's
+        // browser, not the site, so it is not reported.
         function extensionOnly(stack) {
           var schemes = String(stack || '').match(/[a-z][a-z0-9+.-]*:\/\//gi);
           if (!schemes) return false;
@@ -146,10 +142,8 @@
           }
           return true;
         }
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // Reports go through a worker: a failed request from the page shows in the
+        // console, and the same request from a worker does not.
         var unloading = false;
         var worker = null;
         var workerFailed = false;
@@ -167,8 +161,8 @@
           return worker;
         }
         function send(body) {
-          // On the way out the worker dies with the page, and the console goes
-          // with it, so the beacon's survival is worth more than its silence.
+          // On unload the worker dies with the page, so use the beacon, which
+          // outlives it.
           if (!unloading) {
             var channel = transport();
             if (channel) {
@@ -191,20 +185,8 @@
           if (held.length < 50)
             held.push({ kind: kind, message: String(message), stack: String(stack || '') });
         }
-        // A failure the document goes on to recover from is not news, and this
-        // document recovers from one in particular: the entry bundle is asked
-        // for early as a module preload, imported a frame later, asked for
-        // again on the wire, and finally fetched by a fresh document, so the
-        // preload's error event fires long before anyone knows whether the
-        // reader ended up on a working page. Reported there it says a visitor
-        // lost the site when usually a visitor lost one request and never
-        // noticed, and the two read identically afterwards. So that one failure
-        // waits here until the boot script says how it ended: dropped when the
-        // bundle runs, sent when the page has run out of ways to get it. A page
-        // that replaces itself to recover takes the waiting report with it,
-        // which is the same answer. Nothing calling back at all means the boot
-        // script never ran, and the window below sends it unqualified rather
-        // than losing it.
+        // A failed module preload waits for the boot script: dropped if the bundle
+        // runs, sent if the page cannot recover, or sent after 30 s if no answer.
         var pending = [];
         var settled = false;
         var PENDING_MS = 30000;
@@ -231,11 +213,8 @@
           replay: function () {
             return held.slice();
           },
-          // The boot script has the failure in hand and is working through its
-          // own ways back to the bundle, so it is the thing that will say how
-          // this ended. The window above covers a boot script that never ran,
-          // and it is no longer what is happening here: dropping it keeps a
-          // thirty-second timer from racing a recovery that takes longer.
+          // The boot script now owns the outcome, so the 30 s timer stops before it
+          // races a slower recovery.
           recovering: function () {
             for (var i = 0; i < pending.length; i += 1) clearTimeout(pending[i].timer);
           },
@@ -245,9 +224,7 @@
             for (var i = 0; i < pending.length; i += 1) clearTimeout(pending[i].timer);
             pending = [];
           },
-          // Every way back to the bundle is spent and the reader is in front of
-          // a page that reads perfectly and answers nothing. That is the report
-          // this fault is worth, and it says so in its own words.
+          // Every way back to the bundle failed: this is the failure worth reporting.
           stranded: function () {
             if (!flushPending('and the page could not recover')) {
               report('resource', 'The page could not load its scripts and did not recover');
@@ -333,9 +310,8 @@
             if (!loud) event.preventDefault();
           }
         });
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Console messages are meant for the site's maintainer, so they go to the
+        // report endpoint instead of the visitor's console.
         ['error', 'warn', 'trace'].forEach(function (level) {
           var original = console[level];
           console[level] = function () {
