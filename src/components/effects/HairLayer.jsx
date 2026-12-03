@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { field } from '@app/context/fields/FieldContext.js';
+import { FieldContext } from '@app/context/fields/FieldContext.js';
 import drawsInSoftware from '@app/services/graphics/GPUService.js';
-import { drawStrand, makeStrand, stepStrand } from '@app/models/hair/HairStrand.js';
+import { drawStrand, makeStrand, stepStrand } from '@app/utils/hair/HairStrandUtility.js';
 
 const MAX = 260;
 const LIFE = 1750;
@@ -66,7 +66,7 @@ export default function HairLayer() {
       const dt = last ? Math.min(48, now - last) : 16;
       last = now;
 
-      const wipe = field.wipe;
+      const wipe = FieldContext.wipe;
       const wiping = wipe > 0.001 && wipe < 0.999;
 
       if (wiping) {

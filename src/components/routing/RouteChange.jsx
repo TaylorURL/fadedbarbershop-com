@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 
 import { useLocation } from 'react-router-dom';
-import { razorWipe } from '@app/context/fields/FieldContext.js';
+import { razorWipe } from '@app/services/fields/RazorWipeService.js';
 import { META, ORIGIN } from '@constants/seo/MetaConstants.js';
 import { ROUTES } from '@constants/shops/ShopConstants.js';
 

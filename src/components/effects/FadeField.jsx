@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { field } from '@app/context/fields/FieldContext.js';
+import { FieldContext } from '@app/context/fields/FieldContext.js';
 import drawsInSoftware from '@app/services/graphics/GPUService.js';
 
 // Coarse on purpose: bilinear sampling makes a low grid look like a soft clipper
@@ -405,7 +405,7 @@ export default function FadeField({ markSelector = '[data-fade-mark]' }) {
       gl.uniform1f(u.uGuard, guard);
       gl.uniform1f(u.uTime, animate ? ms / 1000 : 0);
       gl.uniform1f(u.uVel, vel);
-      gl.uniform1f(u.uWipe, field.wipe);
+      gl.uniform1f(u.uWipe, FieldContext.wipe);
       readMark();
       if (painting || animate) uploadShave();
       gl.drawArrays(gl.TRIANGLES, 0, 3);
