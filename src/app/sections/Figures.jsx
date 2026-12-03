@@ -1,4 +1,4 @@
-import { RATINGS } from '@constants/reviews.js';
+import { RATINGS } from '@constants/reviews/ReviewConstants.js';
 import Reveal from '@components/ui/Reveal.jsx';
 
 // The reveal wraps the whole grid: animating each cell leaves the container's

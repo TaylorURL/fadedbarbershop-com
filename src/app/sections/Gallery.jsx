@@ -1,4 +1,4 @@
-import { GALLERY } from '@constants/gallery.js';
+import { GALLERY } from '@constants/gallery/GalleryConstants.js';
 import FadeSpecimen from '@components/ui/FadeSpecimen.jsx';
 import Reveal from '@components/ui/Reveal.jsx';
 

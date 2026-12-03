@@ -2,8 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Phone, MapPin } from 'lucide-react';
-import { NAV, ROUTES, SERVICES, SHOP, HOURS, DIRECTIONS_HREF } from '@constants/shop.js';
-import useTodayStatus, { formatTime } from '@hooks/useTodayStatus.js';
+import {
+  NAV,
+  ROUTES,
+  SERVICES,
+  SHOP,
+  HOURS,
+  DIRECTIONS_HREF,
+} from '@constants/shop/ShopConstants.js';
+import useTodayStatus, { formatTime } from '@hooks/hours/useTodayStatus.js';
 import BookLink from '@components/ui/BookLink.jsx';
 
 const OPEN_DELAY = 90;

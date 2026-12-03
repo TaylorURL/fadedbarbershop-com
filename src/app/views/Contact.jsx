@@ -1,6 +1,6 @@
 import { Phone, MapPin } from 'lucide-react';
-import { SHOP, SOCIALS, DIRECTIONS_HREF } from '@constants/shop.js';
-import { SOCIAL_ICONS } from '@components/ui/socialIcons.js';
+import { SHOP, SOCIALS, DIRECTIONS_HREF } from '@constants/shop/ShopConstants.js';
+import { SOCIAL_ICONS } from '@constants/socials/SocialIconConstants.js';
 import PageHead from '@components/layout/PageHead.jsx';
 import StatusPill from '@components/ui/StatusPill.jsx';
 import BookLink from '@components/ui/BookLink.jsx';

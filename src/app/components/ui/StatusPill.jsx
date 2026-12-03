@@ -1,4 +1,4 @@
-import useTodayStatus from '@hooks/useTodayStatus.js';
+import useTodayStatus from '@hooks/hours/useTodayStatus.js';
 
 export default function StatusPill({ className = '' }) {
   const status = useTodayStatus();

@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 const DIST = 'dist';
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
-const entry = pathToFileURL(join(process.cwd(), 'node_modules/.faded-ssr/entry-server.js')).href;
+const entry = pathToFileURL(join(process.cwd(), 'node_modules/.faded-ssr/EntryServer.js')).href;
 
 // Each level of the import graph is otherwise a serial round trip: the browser
 // cannot know a route's chunk exists until the entry has parsed.

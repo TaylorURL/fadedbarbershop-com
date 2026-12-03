@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { field } from '@app/lib/field.js';
-import drawsInSoftware from '@app/lib/gpu.js';
+import { field } from '@app/context/fields/FieldContext.js';
+import GPUService from '@app/services/graphics/GPUService.js';
 
 // Resolution of the interactive shave buffer. Coarse on purpose: it is sampled
 // with bilinear filtering, so a low grid reads as a soft clipper path and costs
@@ -167,7 +167,7 @@ export default function FadeField({ markSelector = '[data-fade-mark]' }) {
     // the whole document is waiting behind. Such a machine keeps the flat
     // background, which is the tier a machine with no WebGL already gets, so
     // neither the context nor the program is ever built.
-    if (drawsInSoftware()) return;
+    if (GPUService()) return;
 
     const gl = canvas.getContext('webgl', {
       alpha: false,

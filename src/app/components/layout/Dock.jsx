@@ -1,5 +1,5 @@
 import { Phone, MapPin, Scissors } from 'lucide-react';
-import { SHOP, DIRECTIONS_HREF } from '@constants/shop.js';
+import { SHOP, DIRECTIONS_HREF } from '@constants/shop/ShopConstants.js';
 
 const ITEM =
   'flex flex-1 flex-col items-center justify-center gap-1.5 py-3 font-spec text-[9px] uppercase tracking-spec';

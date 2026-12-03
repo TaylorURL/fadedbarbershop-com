@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { NAV, ROUTES, SHOP } from '@constants/shop.js';
+import { NAV, ROUTES, SHOP } from '@constants/shop/ShopConstants.js';
 import BookLink from '@components/ui/BookLink.jsx';
 import MegaMenu from '@components/layout/MegaMenu.jsx';
 

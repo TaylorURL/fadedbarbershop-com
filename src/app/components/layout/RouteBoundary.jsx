@@ -1,6 +1,6 @@
 import { Component } from 'react';
 import { Link } from 'react-router-dom';
-import { ROUTES, SHOP } from '@constants/shop.js';
+import { ROUTES, SHOP } from '@constants/shop/ShopConstants.js';
 
 // Suspense answers for a page that has not arrived yet. This answers for one
 // that is not coming. A route throws on its way in - its code did not load, or

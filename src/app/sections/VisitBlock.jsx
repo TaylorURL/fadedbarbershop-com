@@ -1,6 +1,6 @@
 import { Phone, MapPin } from 'lucide-react';
-import { SHOP, HOURS, DIRECTIONS_HREF } from '@constants/shop.js';
-import useTodayStatus, { formatTime } from '@hooks/useTodayStatus.js';
+import { SHOP, HOURS, DIRECTIONS_HREF } from '@constants/shop/ShopConstants.js';
+import useTodayStatus, { formatTime } from '@hooks/hours/useTodayStatus.js';
 import BookLink from '@components/ui/BookLink.jsx';
 import Reveal from '@components/ui/Reveal.jsx';
 

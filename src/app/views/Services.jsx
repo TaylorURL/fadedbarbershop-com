@@ -1,4 +1,4 @@
-import { SHOP } from '@constants/shop.js';
+import { SHOP } from '@constants/shop/ShopConstants.js';
 import PageHead from '@components/layout/PageHead.jsx';
 import ServiceList from '@sections/ServiceList.jsx';
 import Gallery from '@sections/Gallery.jsx';

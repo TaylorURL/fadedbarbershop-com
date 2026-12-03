@@ -7,28 +7,28 @@
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url('./assets/fonts/archivo-var.woff2') format('woff2');
+  src: url('../assets/fonts/archivo-var.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Big Shoulders Display';
   font-style: normal;
   font-weight: 700 900;
   font-display: swap;
-  src: url('./assets/fonts/big-shoulders-display-var.woff2') format('woff2');
+  src: url('../assets/fonts/big-shoulders-display-var.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Space Mono';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./assets/fonts/space-mono-400.woff2') format('woff2');
+  src: url('../assets/fonts/space-mono-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Space Mono';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('./assets/fonts/space-mono-700.woff2') format('woff2');
+  src: url('../assets/fonts/space-mono-700.woff2') format('woff2');
 }
 
 /* Metric-matched fallbacks: the swap to the web font does not reflow the line

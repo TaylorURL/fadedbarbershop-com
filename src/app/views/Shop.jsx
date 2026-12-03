@@ -1,5 +1,5 @@
-import { SHOP } from '@constants/shop.js';
-import { TRAVELS } from '@constants/reviews.js';
+import { SHOP } from '@constants/shop/ShopConstants.js';
+import { TRAVELS } from '@constants/reviews/ReviewConstants.js';
 import PageHead from '@components/layout/PageHead.jsx';
 import Rule from '@sections/Rule.jsx';
 import Figures from '@sections/Figures.jsx';

@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { ROUTES } from '@constants/shop.js';
-import { ROUTE_TABLE } from '@app/routeTable.js';
+import { ROUTES } from '@constants/shop/ShopConstants.js';
+import { ROUTE_TABLE } from '@constants/routes/RouteConstants.js';
 import FadeField from '@components/effects/FadeField.jsx';
 import Grain from '@components/effects/Grain.jsx';
 import HairLayer from '@components/effects/HairLayer.jsx';
@@ -13,7 +13,7 @@ import Footer from '@components/layout/Footer.jsx';
 import SplitRail from '@taylorurl/split-rail';
 import RouteFallback from '@components/layout/RouteFallback.jsx';
 import RouteBoundary from '@components/layout/RouteBoundary.jsx';
-import { loadChunk } from '@app/lib/chunk.js';
+import { loadChunk } from '@app/utils/loading/ChunkRecoveryUtility.js';
 import Home from '@views/Home.jsx';
 
 // The home page ships in the first bundle because it is the page almost everyone

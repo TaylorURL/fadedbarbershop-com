@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ROUTES, SHOP } from '@constants/shop.js';
+import { ROUTES, SHOP } from '@constants/shop/ShopConstants.js';
 import BookLink from '@components/ui/BookLink.jsx';
 
 export default function NotFound() {

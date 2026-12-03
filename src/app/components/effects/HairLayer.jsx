@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { field } from '@app/lib/field.js';
-import drawsInSoftware from '@app/lib/gpu.js';
-import { drawStrand, makeStrand, stepStrand } from '@app/lib/hair.js';
+import { field } from '@app/context/fields/FieldContext.js';
+import GPUService from '@app/services/graphics/GPUService.js';
+import { drawStrand, makeStrand, stepStrand } from '@app/models/hair/HairStrand.js';
 
 const MAX = 260;
 const LIFE = 1750;
@@ -16,7 +16,7 @@ export default function HairLayer() {
     // no GPU behind them that is the whole viewport rasterised on the main
     // thread for as long as anything is falling, so a machine drawing in
     // software gets the still page a reduced-motion setting gets.
-    if (drawsInSoftware()) return;
+    if (GPUService()) return;
     const far = farRef.current;
     const near = nearRef.current;
     if (!far || !near) return;

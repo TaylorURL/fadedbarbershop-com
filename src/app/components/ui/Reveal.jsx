@@ -1,7 +1,7 @@
-import useInView from '@hooks/useInView.js';
+import useInViewport from '@hooks/scroll/useInViewport.js';
 
 export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
-  const { ref, shown, instant } = useInView();
+  const { ref, shown, instant } = useInViewport();
 
   return (
     <Tag

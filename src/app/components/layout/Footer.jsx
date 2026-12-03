@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
-import { SOCIAL_ICONS } from '@components/ui/socialIcons.js';
-import { SHOP, SOCIALS, NAV, HOURS, ROUTES, DIRECTIONS_HREF } from '@constants/shop.js';
-import { formatTime } from '@hooks/useTodayStatus.js';
+import { SOCIAL_ICONS } from '@constants/socials/SocialIconConstants.js';
+import {
+  SHOP,
+  SOCIALS,
+  NAV,
+  HOURS,
+  ROUTES,
+  DIRECTIONS_HREF,
+} from '@constants/shop/ShopConstants.js';
+import { formatTime } from '@hooks/hours/useTodayStatus.js';
 
 export default function Footer({ children }) {
   return (

@@ -1,4 +1,4 @@
-import { SHOP, SOCIALS } from '@constants/shop.js';
+import { SHOP, SOCIALS } from '@constants/shop/ShopConstants.js';
 import PageHead from '@components/layout/PageHead.jsx';
 import VisitBlock from '@sections/VisitBlock.jsx';
 import StatusPill from '@components/ui/StatusPill.jsx';

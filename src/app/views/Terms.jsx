@@ -1,5 +1,5 @@
 import LegalPage from '@views/LegalPage.jsx';
-import { SHOP } from '@constants/shop.js';
+import { SHOP } from '@constants/shop/ShopConstants.js';
 
 export default function Terms() {
   return (

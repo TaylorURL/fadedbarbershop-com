@@ -1,4 +1,4 @@
-import { GOOGLE_HREF, REVIEWS } from '@constants/reviews.js';
+import { GOOGLE_HREF, REVIEWS } from '@constants/reviews/ReviewConstants.js';
 import PageHead from '@components/layout/PageHead.jsx';
 import ReviewWall from '@sections/ReviewWall.jsx';
 import Figures from '@sections/Figures.jsx';

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 // animation. Nothing on the page may depend on a transition running: with no
 // observer, with reduced motion, or in a background tab where the browser
 // freezes transitions mid-way, the content is simply already there.
-export default function useInView({ rootMargin = '-12% 0px -8% 0px' } = {}) {
+export default function useInViewport({ rootMargin = '-12% 0px -8% 0px' } = {}) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
   const [instant, setInstant] = useState(false);

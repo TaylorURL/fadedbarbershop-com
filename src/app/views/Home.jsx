@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ROUTES } from '@constants/shop.js';
-import { TRAVELS } from '@constants/reviews.js';
+import { ROUTES } from '@constants/shop/ShopConstants.js';
+import { TRAVELS } from '@constants/reviews/ReviewConstants.js';
 import Hero from '@sections/Hero.jsx';
 import Rule from '@sections/Rule.jsx';
 import ServiceList from '@sections/ServiceList.jsx';

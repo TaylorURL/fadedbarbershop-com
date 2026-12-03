@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect } from 'react';
 
 import { useLocation } from 'react-router-dom';
-import { razorWipe } from '@app/lib/field.js';
-import { META, ORIGIN } from '@constants/meta.js';
-import { ROUTES } from '@constants/shop.js';
+import { razorWipe } from '@app/context/fields/FieldContext.js';
+import { META, ORIGIN } from '@constants/seo/MetaConstants.js';
+import { ROUTES } from '@constants/shop/ShopConstants.js';
 
 // A layout effect does nothing during prerendering and React says so on every
 // route, so the server takes the plain effect.
