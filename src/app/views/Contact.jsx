@@ -1,10 +1,10 @@
 import { Phone, MapPin } from 'lucide-react';
 import { SHOP, SOCIALS, DIRECTIONS_HREF } from '@constants/shop/ShopConstants.js';
 import { SOCIAL_ICONS } from '@constants/socials/SocialIconConstants.js';
-import PageHead from '@components/layout/PageHead.jsx';
-import StatusPill from '@components/ui/StatusPill.jsx';
-import BookLink from '@components/ui/BookLink.jsx';
-import Reveal from '@components/ui/Reveal.jsx';
+import PageHead from '@components/page-bands/PageHead.jsx';
+import StatusPill from '@components/hours/StatusPill.jsx';
+import BookLink from '@components/booking/BookLink.jsx';
+import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function Contact() {
   return (

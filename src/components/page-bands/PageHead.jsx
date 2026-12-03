@@ -1,5 +1,5 @@
-import ShaveHeading from '@components/ui/ShaveHeading.jsx';
-import Reveal from '@components/ui/Reveal.jsx';
+import ShaveHeading from '@components/page-bands/ShaveHeading.jsx';
+import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function PageHead({ kicker, title, lead, guard }) {
   return (

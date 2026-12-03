@@ -1,10 +1,10 @@
 import { SHOP } from '@constants/shop/ShopConstants.js';
-import PageHead from '@components/layout/PageHead.jsx';
-import ServiceList from '@sections/ServiceList.jsx';
-import Gallery from '@sections/Gallery.jsx';
-import ShaveHeading from '@components/ui/ShaveHeading.jsx';
-import BookLink from '@components/ui/BookLink.jsx';
-import Reveal from '@components/ui/Reveal.jsx';
+import PageHead from '@components/page-bands/PageHead.jsx';
+import ServiceList from '@components/services/ServiceList.jsx';
+import Gallery from '@components/gallery/Gallery.jsx';
+import ShaveHeading from '@components/page-bands/ShaveHeading.jsx';
+import BookLink from '@components/booking/BookLink.jsx';
+import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function Services() {
   return (

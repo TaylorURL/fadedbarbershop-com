@@ -1,8 +1,8 @@
 import { SHOP, SOCIALS } from '@constants/shop/ShopConstants.js';
-import PageHead from '@components/layout/PageHead.jsx';
-import VisitBlock from '@sections/VisitBlock.jsx';
-import StatusPill from '@components/ui/StatusPill.jsx';
-import Reveal from '@components/ui/Reveal.jsx';
+import PageHead from '@components/page-bands/PageHead.jsx';
+import VisitBlock from '@components/visits/VisitBlock.jsx';
+import StatusPill from '@components/hours/StatusPill.jsx';
+import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function Visit() {
   return (

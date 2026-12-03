@@ -1,9 +1,9 @@
 import { GOOGLE_HREF, REVIEWS } from '@constants/reviews/ReviewConstants.js';
-import PageHead from '@components/layout/PageHead.jsx';
-import ReviewWall from '@sections/ReviewWall.jsx';
-import Figures from '@sections/Figures.jsx';
-import Reveal from '@components/ui/Reveal.jsx';
-import BookLink from '@components/ui/BookLink.jsx';
+import PageHead from '@components/page-bands/PageHead.jsx';
+import ReviewWall from '@components/reviews/ReviewWall.jsx';
+import Figures from '@components/reviews/Figures.jsx';
+import Reveal from '@components/page-bands/Reveal.jsx';
+import BookLink from '@components/booking/BookLink.jsx';
 
 export default function Reviews() {
   return (

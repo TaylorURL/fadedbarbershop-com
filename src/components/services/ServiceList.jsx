@@ -1,5 +1,5 @@
 import { SERVICES, SHOP } from '@constants/shop/ShopConstants.js';
-import Reveal from '@components/ui/Reveal.jsx';
+import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function ServiceList({ detailed = false }) {
   return (

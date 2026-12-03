@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom';
 import { ROUTES } from '@constants/shop/ShopConstants.js';
 import { TRAVELS } from '@constants/reviews/ReviewConstants.js';
 import Hero from '@sections/Hero.jsx';
-import Rule from '@sections/Rule.jsx';
-import ServiceList from '@sections/ServiceList.jsx';
-import ReviewWall from '@sections/ReviewWall.jsx';
-import Gallery from '@sections/Gallery.jsx';
-import Figures from '@sections/Figures.jsx';
-import VisitBlock from '@sections/VisitBlock.jsx';
-import ShaveHeading from '@components/ui/ShaveHeading.jsx';
-import Reveal from '@components/ui/Reveal.jsx';
+import Rule from '@components/shop/Rule.jsx';
+import ServiceList from '@components/services/ServiceList.jsx';
+import ReviewWall from '@components/reviews/ReviewWall.jsx';
+import Gallery from '@components/gallery/Gallery.jsx';
+import Figures from '@components/reviews/Figures.jsx';
+import VisitBlock from '@components/visits/VisitBlock.jsx';
+import ShaveHeading from '@components/page-bands/ShaveHeading.jsx';
+import Reveal from '@components/page-bands/Reveal.jsx';
 
 function More({ to, children }) {
   return (

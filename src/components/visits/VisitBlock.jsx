@@ -1,8 +1,8 @@
 import { Phone, MapPin } from 'lucide-react';
 import { SHOP, HOURS, DIRECTIONS_HREF } from '@constants/shop/ShopConstants.js';
 import useTodayStatus, { formatTime } from '@hooks/hours/useTodayStatus.js';
-import BookLink from '@components/ui/BookLink.jsx';
-import Reveal from '@components/ui/Reveal.jsx';
+import BookLink from '@components/booking/BookLink.jsx';
+import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function VisitBlock() {
   const status = useTodayStatus();

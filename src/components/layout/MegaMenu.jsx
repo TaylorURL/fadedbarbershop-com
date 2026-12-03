@@ -11,7 +11,7 @@ import {
   DIRECTIONS_HREF,
 } from '@constants/shop/ShopConstants.js';
 import useTodayStatus, { formatTime } from '@hooks/hours/useTodayStatus.js';
-import BookLink from '@components/ui/BookLink.jsx';
+import BookLink from '@components/booking/BookLink.jsx';
 
 const OPEN_DELAY = 90;
 const CLOSE_DELAY = 180;

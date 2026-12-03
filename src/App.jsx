@@ -6,13 +6,13 @@ import FadeField from '@components/effects/FadeField.jsx';
 import Grain from '@components/effects/Grain.jsx';
 import HairLayer from '@components/effects/HairLayer.jsx';
 import RazorPointer from '@components/effects/RazorPointer.jsx';
-import RouteChange from '@components/layout/RouteChange.jsx';
+import RouteChange from '@components/routing/RouteChange.jsx';
 import Nav from '@components/layout/Nav.jsx';
 import Dock from '@components/layout/Dock.jsx';
 import Footer from '@components/layout/Footer.jsx';
 import SplitRail from '@taylorurl/split-rail';
-import RouteFallback from '@components/layout/RouteFallback.jsx';
-import RouteBoundary from '@components/layout/RouteBoundary.jsx';
+import RouteFallback from '@components/routing/RouteFallback.jsx';
+import RouteBoundary from '@components/routing/RouteBoundary.jsx';
 import { loadChunk } from '@app/utils/loading/ChunkRecoveryUtility.js';
 import Home from '@views/Home.jsx';
 
