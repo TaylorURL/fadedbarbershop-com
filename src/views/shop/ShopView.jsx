@@ -6,7 +6,7 @@ import Figures from '@components/reviews/Figures.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 import BookLink from '@components/booking/BookLink.jsx';
 
-export default function Shop() {
+export default function ShopView() {
   return (
     <main id="main">
       <PageHead

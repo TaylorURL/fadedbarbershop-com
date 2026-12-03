@@ -5,7 +5,7 @@ import Figures from '@components/reviews/Figures.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 import BookLink from '@components/booking/BookLink.jsx';
 
-export default function Reviews() {
+export default function ReviewsView() {
   return (
     <main id="main">
       <PageHead

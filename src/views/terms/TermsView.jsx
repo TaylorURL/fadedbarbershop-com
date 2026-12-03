@@ -1,7 +1,7 @@
-import LegalPage from '@views/LegalPage.jsx';
+import LegalPage from '@components/legal/LegalPage.jsx';
 import { SHOP } from '@constants/shop/ShopConstants.js';
 
-export default function Terms() {
+export default function TermsView() {
   return (
     <LegalPage title="Terms">
       <p>Hours, services and prices on this site are kept current but can change.</p>

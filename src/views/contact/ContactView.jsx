@@ -6,7 +6,7 @@ import StatusPill from '@components/hours/StatusPill.jsx';
 import BookLink from '@components/booking/BookLink.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 
-export default function Contact() {
+export default function ContactView() {
   return (
     <main id="main">
       <PageHead

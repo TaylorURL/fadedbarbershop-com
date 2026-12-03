@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ROUTES } from '@constants/shop/ShopConstants.js';
 import { TRAVELS } from '@constants/reviews/ReviewConstants.js';
-import Hero from '@sections/Hero.jsx';
+import Hero from '@views/home/parts/Hero.jsx';
 import Rule from '@components/shop/Rule.jsx';
 import ServiceList from '@components/services/ServiceList.jsx';
 import ReviewWall from '@components/reviews/ReviewWall.jsx';
@@ -23,7 +23,7 @@ function More({ to, children }) {
   );
 }
 
-export default function Home() {
+export default function HomeView() {
   return (
     <main id="main">
       <Hero />

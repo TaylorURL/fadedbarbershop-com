@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ROUTES, SHOP } from '@constants/shop/ShopConstants.js';
 import BookLink from '@components/booking/BookLink.jsx';
 
-export default function NotFound() {
+export default function NotFoundView() {
   return (
     <main
       id="main"

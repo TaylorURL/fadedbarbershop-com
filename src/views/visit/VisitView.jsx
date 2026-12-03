@@ -4,7 +4,7 @@ import VisitBlock from '@components/visits/VisitBlock.jsx';
 import StatusPill from '@components/hours/StatusPill.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 
-export default function Visit() {
+export default function VisitView() {
   return (
     <main id="main">
       <PageHead

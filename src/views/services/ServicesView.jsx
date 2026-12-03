@@ -6,7 +6,7 @@ import ShaveHeading from '@components/page-bands/ShaveHeading.jsx';
 import BookLink from '@components/booking/BookLink.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 
-export default function Services() {
+export default function ServicesView() {
   return (
     <main id="main">
       <PageHead

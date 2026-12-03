@@ -14,7 +14,7 @@ import SplitRail from '@taylorurl/split-rail';
 import RouteFallback from '@components/routing/RouteFallback.jsx';
 import RouteBoundary from '@components/routing/RouteBoundary.jsx';
 import { loadChunk } from '@app/utils/loading/ChunkRecoveryUtility.js';
-import Home from '@views/Home.jsx';
+import HomeView from '@views/home/HomeView.jsx';
 
 // The home page ships in the first bundle because it is the page almost everyone
 // lands on. The rest arrive on request, through the wrapper that has somewhere
@@ -44,7 +44,7 @@ export default function App({ routes = LAZY }) {
       <RouteBoundary>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
-            <Route path={ROUTES.home} element={<Home />} />
+            <Route path={ROUTES.home} element={<HomeView />} />
             {routes.map(({ path, Component }) => (
               <Route key={path} path={path} element={<Component />} />
             ))}

@@ -1,7 +1,7 @@
-import LegalPage from '@views/LegalPage.jsx';
+import LegalPage from '@components/legal/LegalPage.jsx';
 import { SHOP } from '@constants/shop/ShopConstants.js';
 
-export default function Privacy() {
+export default function PrivacyView() {
   return (
     <LegalPage title="Privacy">
       <p>

@@ -13,7 +13,7 @@ const chunkFor = (route) => {
   const key =
     route === '/'
       ? null
-      : `src/app/views/${route.slice(1).replace(/^./, (c) => c.toUpperCase())}.jsx`;
+      : `src/views/${route.slice(1)}/${route.slice(1).replace(/^./, (c) => c.toUpperCase())}View.jsx`;
   const hits = new Set();
   const walk = (name) => {
     const e = manifest[name];
