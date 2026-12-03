@@ -10,10 +10,11 @@ const entry = pathToFileURL(join(process.cwd(), 'node_modules/.faded-ssr/EntrySe
 // cannot know a route's chunk exists until the entry has parsed.
 const manifest = JSON.parse(readFileSync(join(DIST, '.vite/manifest.json'), 'utf8'));
 const chunkFor = (route) => {
+  const view = `/${route.slice(1).replace(/^./, (c) => c.toUpperCase())}View.jsx`;
   const key =
     route === '/'
       ? null
-      : `src/views/${route.slice(1)}/${route.slice(1).replace(/^./, (c) => c.toUpperCase())}View.jsx`;
+      : Object.keys(manifest).find((k) => k.startsWith('src/views/') && k.endsWith(view));
   const hits = new Set();
   const walk = (name) => {
     const e = manifest[name];

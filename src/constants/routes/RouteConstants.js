@@ -5,9 +5,9 @@ import { ROUTES } from '@constants/shops/ShopConstants.js';
 // the real page rather than a placeholder.
 export const ROUTE_TABLE = [
   { path: ROUTES.services, load: () => import('@views/services/ServicesView.jsx') },
-  { path: ROUTES.shop, load: () => import('@views/shop/ShopView.jsx') },
+  { path: ROUTES.shop, load: () => import('@views/shops/ShopView.jsx') },
   { path: ROUTES.reviews, load: () => import('@views/reviews/ReviewsView.jsx') },
-  { path: ROUTES.visit, load: () => import('@views/visit/VisitView.jsx') },
+  { path: ROUTES.visit, load: () => import('@views/visits/VisitView.jsx') },
   { path: ROUTES.contact, load: () => import('@views/contact/ContactView.jsx') },
   { path: ROUTES.privacy, load: () => import('@views/privacy/PrivacyView.jsx') },
   { path: ROUTES.terms, load: () => import('@views/terms/TermsView.jsx') },
