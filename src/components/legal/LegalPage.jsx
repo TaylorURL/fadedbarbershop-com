@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ROUTES, SHOP } from '@constants/shop/ShopConstants.js';
+import { ROUTES, SHOP } from '@constants/shops/ShopConstants.js';
 
 export default function LegalPage({ title, children }) {
   return (

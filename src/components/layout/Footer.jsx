@@ -7,7 +7,7 @@ import {
   HOURS,
   ROUTES,
   DIRECTIONS_HREF,
-} from '@constants/shop/ShopConstants.js';
+} from '@constants/shops/ShopConstants.js';
 import { formatTime } from '@hooks/hours/useTodayStatus.js';
 
 export default function Footer({ children }) {

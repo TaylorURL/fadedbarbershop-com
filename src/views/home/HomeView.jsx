@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ROUTES } from '@constants/shop/ShopConstants.js';
+import { ROUTES } from '@constants/shops/ShopConstants.js';
 import { TRAVELS } from '@constants/reviews/ReviewConstants.js';
 import Hero from '@views/home/parts/Hero.jsx';
-import Rule from '@components/shop/Rule.jsx';
+import Rule from '@components/shops/Rule.jsx';
 import ServiceList from '@components/services/ServiceList.jsx';
 import ReviewWall from '@components/reviews/ReviewWall.jsx';
 import Gallery from '@components/galleries/Gallery.jsx';

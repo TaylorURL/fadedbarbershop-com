@@ -1,7 +1,7 @@
-import { SHOP } from '@constants/shop/ShopConstants.js';
+import { SHOP } from '@constants/shops/ShopConstants.js';
 import { TRAVELS } from '@constants/reviews/ReviewConstants.js';
 import PageHead from '@components/page-bands/PageHead.jsx';
-import Rule from '@components/shop/Rule.jsx';
+import Rule from '@components/shops/Rule.jsx';
 import Figures from '@components/reviews/Figures.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 import BookLink from '@components/booking/BookLink.jsx';

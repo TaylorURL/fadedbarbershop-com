@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { HOURS } from '@constants/shop/ShopConstants.js';
+import { HOURS } from '@constants/shops/ShopConstants.js';
 
 // The shop is in Texas and the visitor may not be, so the status is read in the
 // shop's zone rather than the browser's.

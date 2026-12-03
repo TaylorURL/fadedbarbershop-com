@@ -1,4 +1,4 @@
-import { SHOP } from '@constants/shop/ShopConstants.js';
+import { SHOP } from '@constants/shops/ShopConstants.js';
 
 const BASE =
   'group relative inline-flex items-center justify-center gap-3 overflow-hidden font-spec uppercase tracking-spec transition-colors duration-300';

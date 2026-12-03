@@ -1,6 +1,6 @@
 import { Component } from 'react';
 import { Link } from 'react-router-dom';
-import { ROUTES, SHOP } from '@constants/shop/ShopConstants.js';
+import { ROUTES, SHOP } from '@constants/shops/ShopConstants.js';
 
 // Catches a route whose code failed to load or that threw while drawing; without
 // it React unmounts the whole tree and leaves an empty page.

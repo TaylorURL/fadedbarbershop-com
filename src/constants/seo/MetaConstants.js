@@ -1,4 +1,4 @@
-import { ROUTES } from '@constants/shop/ShopConstants.js';
+import { ROUTES } from '@constants/shops/ShopConstants.js';
 
 const SUFFIX = 'Faded Barber Shop | Liberty, TX';
 export const ORIGIN = 'https://faded-barbershop.com';

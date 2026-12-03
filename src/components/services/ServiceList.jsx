@@ -1,4 +1,4 @@
-import { SERVICES, SHOP } from '@constants/shop/ShopConstants.js';
+import { SERVICES, SHOP } from '@constants/shops/ShopConstants.js';
 import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function ServiceList({ detailed = false }) {

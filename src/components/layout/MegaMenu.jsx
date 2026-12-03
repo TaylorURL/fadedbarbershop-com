@@ -9,7 +9,7 @@ import {
   SHOP,
   HOURS,
   DIRECTIONS_HREF,
-} from '@constants/shop/ShopConstants.js';
+} from '@constants/shops/ShopConstants.js';
 import useTodayStatus, { formatTime } from '@hooks/hours/useTodayStatus.js';
 import BookLink from '@components/booking/BookLink.jsx';
 

@@ -1,4 +1,4 @@
-import { SHOP } from '@constants/shop/ShopConstants.js';
+import { SHOP } from '@constants/shops/ShopConstants.js';
 import BookLink from '@components/booking/BookLink.jsx';
 import StatusPill from '@components/hours/StatusPill.jsx';
 

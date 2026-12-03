@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { ROUTES } from '@constants/shop/ShopConstants.js';
+import { ROUTES } from '@constants/shops/ShopConstants.js';
 import { ROUTE_TABLE } from '@constants/routes/RouteConstants.js';
 import FadeField from '@components/effects/FadeField.jsx';
 import Grain from '@components/effects/Grain.jsx';

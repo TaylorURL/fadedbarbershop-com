@@ -1,4 +1,4 @@
-import { SHOP } from '@constants/shop/ShopConstants.js';
+import { SHOP } from '@constants/shops/ShopConstants.js';
 import ShaveHeading from '@components/page-bands/ShaveHeading.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 

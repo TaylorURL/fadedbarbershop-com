@@ -1,4 +1,4 @@
-import { ROUTES } from '@constants/shop/ShopConstants.js';
+import { ROUTES } from '@constants/shops/ShopConstants.js';
 
 // One table, two consumers: the client wraps each loader in lazy() so a route
 // arrives on request, and the server build awaits them so prerendered HTML holds

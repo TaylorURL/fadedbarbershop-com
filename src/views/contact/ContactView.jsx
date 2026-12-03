@@ -1,5 +1,5 @@
 import { Phone, MapPin } from 'lucide-react';
-import { SHOP, SOCIALS, DIRECTIONS_HREF } from '@constants/shop/ShopConstants.js';
+import { SHOP, SOCIALS, DIRECTIONS_HREF } from '@constants/shops/ShopConstants.js';
 import { SOCIAL_ICONS } from '@constants/socials/SocialIconConstants.js';
 import PageHead from '@components/page-bands/PageHead.jsx';
 import StatusPill from '@components/hours/StatusPill.jsx';

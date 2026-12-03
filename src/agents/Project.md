@@ -25,6 +25,6 @@ Static React site for faded-barbershop.com. Vercel builds `main` on every merge.
 
 ## Data
 
-- Hours, services, phone, booking link and fee live in `src/constants/shop/ShopConstants.js`.
+- Hours, services, phone, booking link and fee live in `src/constants/shops/ShopConstants.js`.
 - Every route is prerendered from `src/constants/routes/RouteConstants.js`.
 - Open or closed is worked out in the shop's time zone, not the visitor's.
