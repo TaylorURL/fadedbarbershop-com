@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { NAV, ROUTES, SHOP } from '@constants/shops/ShopConstants.js';
-import BookLink from '@components/booking/BookLink.jsx';
+import BookLink from '@components/bookings/BookLink.jsx';
 import MegaMenu from '@components/layout/MegaMenu.jsx';
 
 export default function Nav() {

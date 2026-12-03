@@ -3,7 +3,7 @@ import { SHOP, SOCIALS, DIRECTIONS_HREF } from '@constants/shops/ShopConstants.j
 import { SOCIAL_ICONS } from '@constants/socials/SocialIconConstants.js';
 import PageHead from '@components/page-bands/PageHead.jsx';
 import StatusPill from '@components/hours/StatusPill.jsx';
-import BookLink from '@components/booking/BookLink.jsx';
+import BookLink from '@components/bookings/BookLink.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function ContactView() {

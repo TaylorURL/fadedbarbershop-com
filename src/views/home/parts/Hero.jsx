@@ -1,5 +1,5 @@
 import { SHOP } from '@constants/shops/ShopConstants.js';
-import BookLink from '@components/booking/BookLink.jsx';
+import BookLink from '@components/bookings/BookLink.jsx';
 import StatusPill from '@components/hours/StatusPill.jsx';
 
 // Sized in vh rather than vw so the whole lockup and both calls to action stay

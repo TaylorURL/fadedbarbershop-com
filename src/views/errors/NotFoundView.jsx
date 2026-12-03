@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ROUTES, SHOP } from '@constants/shops/ShopConstants.js';
-import BookLink from '@components/booking/BookLink.jsx';
+import BookLink from '@components/bookings/BookLink.jsx';
 
 export default function NotFoundView() {
   return (

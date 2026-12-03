@@ -3,7 +3,7 @@ import PageHead from '@components/page-bands/PageHead.jsx';
 import ReviewWall from '@components/reviews/ReviewWall.jsx';
 import Figures from '@components/reviews/Figures.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
-import BookLink from '@components/booking/BookLink.jsx';
+import BookLink from '@components/bookings/BookLink.jsx';
 
 export default function ReviewsView() {
   return (
