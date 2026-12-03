@@ -1,0 +1,10 @@
+{
+  "src": ["src", "api"],
+  "entry": ["src/main.jsx", "src/App.jsx", "src/EntryServer.jsx"],
+  "acronyms": ["SEO", "GPU", "SSR", "URL"],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": ["api"],
+  "keepWhy": {
+    "api": "Vercel only builds serverless functions from the api/ folder at the repo top and serves each file at the URL its path spells, so api/version.js must stay put to be served at /api/version. Renaming it would change the public URL."
+  }
+}
