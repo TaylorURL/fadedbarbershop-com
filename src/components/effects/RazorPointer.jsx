@@ -1,9 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-// A straight razor standing in for the cursor on pointer devices. The steel is
-// built from stacked gradients rather than a flat fill: a hollow-ground blade
-// reads as metal because its face is light at the hone, dark through the grind
-// and light again at the spine, and because the highlight moves when it turns.
+// Stacked gradients, not a flat fill: the blade reads as metal only when it is
+// light at the hone, dark through the grind and light again at the spine.
 export default function RazorPointer() {
   const wrapRef = useRef(null);
 

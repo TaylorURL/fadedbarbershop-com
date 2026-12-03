@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Reveals content on entry, and reports whether it should arrive without an
-// animation. Nothing on the page may depend on a transition running: with no
-// observer, with reduced motion, or in a background tab where the browser
-// freezes transitions mid-way, the content is simply already there.
+// Nothing may wait on a transition: with no observer, reduced motion, or a
+// background tab that freezes transitions, `instant` shows the content at once.
 export default function useInViewport({ rootMargin = '-12% 0px -8% 0px' } = {}) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);

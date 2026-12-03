@@ -18,7 +18,6 @@ export default function BookLink({ size = 'md', className = '', label = 'Book A 
       className={`${BASE} ${SIZES[size]} bg-bone-50 text-pitch-900 hover:text-bone-50 ${className}`}
       {...rest}
     >
-      {/* The fill arrives as a razor pass rather than a fade. */}
       <span className="absolute inset-0 -translate-x-full bg-rust transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
       <span className="relative">{label}</span>
       <span className="relative h-[1px] w-5 bg-current opacity-60 transition-[width] duration-300 group-hover:w-8" />

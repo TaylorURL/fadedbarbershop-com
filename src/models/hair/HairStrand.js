@@ -1,7 +1,5 @@
-// One strand model, two sources: the blade line on a route change and the
-// pointer as it moves. Realism comes from four things and no more - a tapered
-// curve rather than a line, a lit edge, colour variance across a head, and a
-// blurred near layer for depth.
+// Shared by the route-change blade line and the pointer. Realism is four things
+// only: a tapered curve, a lit edge, colour variance and a blurred near layer.
 const TONES = [
   [26, 21, 18],
   [38, 30, 25],

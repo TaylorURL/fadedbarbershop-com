@@ -25,7 +25,6 @@ export default function Gallery({ limit = GALLERY.length }) {
                 <FadeSpecimen guard={cut.guard} className="h-full w-full" />
               )}
 
-              {/* The note arrives under a razor pass rather than a fade. */}
               <figcaption className="absolute inset-x-0 bottom-0 bg-pitch-950/90 p-5 backdrop-blur-sm">
                 <div className="flex items-baseline gap-3">
                   <span className="spec text-[11px] text-rust-ember">{cut.guard}</span>

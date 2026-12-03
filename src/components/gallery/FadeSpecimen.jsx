@@ -1,5 +1,3 @@
-// A fade drawn rather than photographed: vertical strands whose length is the
-// guard, so the four lengths can be compared side by side.
 export default function FadeSpecimen({ guard = 2, className = '' }) {
   // 0 is skin, 3 leaves the most length on.
   const crown = 26 + guard * 17;

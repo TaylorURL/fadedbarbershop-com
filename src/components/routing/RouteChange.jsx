@@ -19,9 +19,8 @@ function setTag(selector, attr, value) {
 export default function RouteChange() {
   const { pathname } = useLocation();
 
-  // Before paint, so a new page is never briefly shown at the old offset. The
-  // root carries scroll-behavior: smooth, which would otherwise animate this,
-  // and a lazy route mounts a frame later, so the top is asserted twice.
+  // Before paint, so a new page never shows at the old offset. Repeated because
+  // a lazy route mounts a frame later; `instant` beats the root's smooth scroll.
   useBeforePaint(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
     const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

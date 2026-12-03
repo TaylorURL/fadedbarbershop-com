@@ -2,8 +2,7 @@ import { SHOP } from '@constants/shop/ShopConstants.js';
 import ShaveHeading from '@components/page-bands/ShaveHeading.jsx';
 import Reveal from '@components/page-bands/Reveal.jsx';
 
-// Samantha's line. It runs at full width because in the shop it is a sign, not
-// a sentence.
+// Full width: in the shop this line is a sign, not a sentence.
 export default function Rule() {
   return (
     <section className="relative overflow-hidden border-y border-bone-100/12 py-24 sm:py-32">

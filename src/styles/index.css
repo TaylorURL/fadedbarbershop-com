@@ -86,9 +86,8 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Clipping the x axis on html or body stops the page painting past the first
-     viewport behind the fixed shader canvas, so neither carries an overflow
-     rule and no section is allowed to overflow horizontally instead. */
+  /* No overflow rule on html or body: clipping x there stops the page painting
+     past the first screen. Keep every section from overflowing sideways. */
   body {
     @apply bg-pitch-900 text-bone-100 antialiased;
     font-family: Archivo, 'Archivo Fallback', system-ui, sans-serif;
@@ -209,10 +208,8 @@
     contain-intrinsic-size: auto 900px;
   }
 
-  /* Raised only when the bundle never arrived and the reload that would have
-     fetched it is spent. Nothing that could draw this is running by then, so it
-     is styled here rather than in a component and the inlined sheet carries it
-     down with the document. */
+  /* Shown only when the bundle never arrived and the one reload is spent. Styled
+     here, not in a component, because no React is running by then. */
   #stranded {
     @apply fixed inset-x-0 bottom-0 z-50 flex flex-col items-center justify-center gap-3 border-t border-bone-100/25 bg-pitch-900 px-6 py-4 text-center sm:flex-row sm:gap-5;
   }

@@ -12,10 +12,8 @@ export default function HairLayer() {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Two full-window canvases, one of them blurred, redrawn every frame. With
-    // no GPU behind them that is the whole viewport rasterised on the main
-    // thread for as long as anything is falling, so a machine drawing in
-    // software gets the still page a reduced-motion setting gets.
+    // Two full-window canvases redrawn every frame are too slow without a GPU,
+    // so a machine drawing in software gets the reduced-motion still page.
     if (GPUService()) return;
     const far = farRef.current;
     const near = nearRef.current;
@@ -126,8 +124,6 @@ export default function HairLayer() {
     raf = requestAnimationFrame(tick);
     window.addEventListener('resize', resize);
     window.addEventListener('faded:wipe', wake);
-    // Something answers for the click itself, and it is the same hair rather than
-    // a ring drawn at the cursor.
     const onDown = (e) => {
       const now = performance.now();
       for (let i = 0; i < 4 && live.length < MAX; i += 1) {

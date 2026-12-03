@@ -2,9 +2,8 @@ import { useEffect, useRef } from 'react';
 import { field } from '@app/context/fields/FieldContext.js';
 import GPUService from '@app/services/graphics/GPUService.js';
 
-// Resolution of the interactive shave buffer. Coarse on purpose: it is sampled
-// with bilinear filtering, so a low grid reads as a soft clipper path and costs
-// a few kilobytes to upload each frame.
+// Coarse on purpose: bilinear sampling makes a low grid look like a soft clipper
+// path, and it is uploaded every frame.
 const SHAVE_W = 128;
 const SHAVE_H = 72;
 
@@ -161,12 +160,8 @@ export default function FadeField({ markSelector = '[data-fade-mark]' }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    // Without a GPU every frame of the field is drawn in software, on the
-    // thread the page needs for everything else, and a frame then costs more
-    // than the page paints in the same time - including the first one, which
-    // the whole document is waiting behind. Such a machine keeps the flat
-    // background, which is the tier a machine with no WebGL already gets, so
-    // neither the context nor the program is ever built.
+    // Software WebGL would draw every frame on the main thread and hold up the
+    // first paint, so those machines keep the flat background.
     if (GPUService()) return;
 
     const gl = canvas.getContext('webgl', {
