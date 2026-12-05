@@ -270,6 +270,41 @@
           }
           return parts.join(' ');
         }
+        // An image asked for once and lost is asked for a second time before it
+        // counts as a failure. A request that was cancelled, blocked or dropped on
+        // the way usually answers on the second ask, and the picture the visitor
+        // came for is worth one more request. The browser holds the failure
+        // against the URL it asked for, so the retry carries a parameter to ask
+        // for a URL it has no answer for yet, and the srcset is rewritten with it
+        // so the candidate the browser picks is retried rather than the plain src.
+        var RETRIED = 'data-retried';
+        var FIRST_SRC = 'data-first-src';
+        var RETRY_MS = 400;
+        function bust(url) {
+          return url + (url.indexOf('?') > -1 ? '&' : '?') + 'retry=1';
+        }
+        function retryImage(image) {
+          if (image.getAttribute(RETRIED)) return false;
+          var src = image.getAttribute('src') || '';
+          var srcset = image.getAttribute('srcset') || '';
+          if (!src && !srcset) return false;
+          image.setAttribute(RETRIED, '1');
+          image.setAttribute(FIRST_SRC, image.src || src);
+          setTimeout(function () {
+            if (srcset) {
+              image.srcset = srcset
+                .split(',')
+                .map(function (candidate) {
+                  var parts = candidate.trim().split(/\s+/);
+                  parts[0] = bust(parts[0]);
+                  return parts.join(' ');
+                })
+                .join(', ');
+            }
+            if (src) image.src = bust(src);
+          }, RETRY_MS);
+          return true;
+        }
         // Capture phase, because element load failures fire error events that do not bubble.
         window.addEventListener(
           'error',
@@ -278,11 +313,23 @@
               if (event.target && event.target !== window && event.target.tagName) {
                 var tag = event.target.tagName.toLowerCase();
                 var where = event.target.src || event.target.href || '';
-                var preloads =
+                var rel = String(event.target.rel || '').toLowerCase();
+                var preloads = tag === 'link' && rel.indexOf('modulepreload') > -1;
+                // A picture's preload is a head start, never the thing on the page.
+                // The same lost response is reported by the image that wanted it,
+                // which asks again first, so reporting the preload as well counts
+                // one fault three times and says nothing the image has not said.
+                if (
                   tag === 'link' &&
-                  String(event.target.rel || '')
-                    .toLowerCase()
-                    .indexOf('modulepreload') > -1;
+                  rel.indexOf('preload') > -1 &&
+                  String(event.target.getAttribute('as') || '').toLowerCase() === 'image'
+                ) {
+                  return;
+                }
+                if (tag === 'img' && retryImage(event.target)) return;
+                // The retry's own URL is nobody's business but this script's, so a
+                // second failure is reported against the address the page asked for.
+                if (tag === 'img') where = event.target.getAttribute(FIRST_SRC) || where;
                 var message = 'Failed to load ' + tag + ': ' + where;
                 if (preloads) {
                   pend('resource', message);
