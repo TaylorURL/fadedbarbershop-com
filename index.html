@@ -270,13 +270,8 @@
           }
           return parts.join(' ');
         }
-        // An image asked for once and lost is asked for a second time before it
-        // counts as a failure. A request that was cancelled, blocked or dropped on
-        // the way usually answers on the second ask, and the picture the visitor
-        // came for is worth one more request. The browser holds the failure
-        // against the URL it asked for, so the retry carries a parameter to ask
-        // for a URL it has no answer for yet, and the srcset is rewritten with it
-        // so the candidate the browser picks is retried rather than the plain src.
+        // Retry a lost image once; the browser caches a failed image per URL, so the retry adds a
+        // query parameter and rewrites srcset too, so the chosen srcset candidate retries as well.
         var RETRIED = 'data-retried';
         var FIRST_SRC = 'data-first-src';
         var RETRY_MS = 400;
@@ -315,10 +310,8 @@
                 var where = event.target.src || event.target.href || '';
                 var rel = String(event.target.rel || '').toLowerCase();
                 var preloads = tag === 'link' && rel.indexOf('modulepreload') > -1;
-                // A picture's preload is a head start, never the thing on the page.
-                // The same lost response is reported by the image that wanted it,
-                // which asks again first, so reporting the preload as well counts
-                // one fault three times and says nothing the image has not said.
+                // Skip image preloads: the image that wanted the same response retries and reports
+                // it, so reporting the preload too would count one fault three times.
                 if (
                   tag === 'link' &&
                   rel.indexOf('preload') > -1 &&
