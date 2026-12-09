@@ -270,8 +270,8 @@
           }
           return parts.join(' ');
         }
-        // Retry a lost image once; the browser caches the failure per URL, so the retry adds a
-        // query parameter and rewrites srcset too, else the browser's chosen candidate never retries.
+        // Retry a lost image once; the browser caches a failed image per URL, so the retry adds a
+        // query parameter and rewrites srcset too, so the chosen srcset candidate retries as well.
         var RETRIED = 'data-retried';
         var FIRST_SRC = 'data-first-src';
         var RETRY_MS = 400;
