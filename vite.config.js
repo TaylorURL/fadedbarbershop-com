@@ -16,8 +16,8 @@ export default defineConfig(({ isSsrBuild }) => ({
     modulePreload: { polyfill: false },
   },
   define: { __BUILD_VERSION__: JSON.stringify(version) },
-  // Mirrors the production headers in vercel.json so a local measurement sees
-  // the same caching a visitor gets.
+  // Gives every file the caching vercel.json gives /assets, so a local
+  // measurement sees what a returning visitor gets.
   preview: {
     headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
   },

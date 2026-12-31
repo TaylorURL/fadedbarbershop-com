@@ -388,7 +388,7 @@ export default function FadeField({ markSelector = '[data-fade-mark]' }) {
         (r.height * grow) / window.innerHeight,
       );
       gl.uniform1f(u.uMarkOn, 1);
-      // The fan fades with the mark so it never floats behind body copy.
+      // The halo fades with the mark so it never floats behind body copy.
       const fade = Math.max(
         0,
         1 -
