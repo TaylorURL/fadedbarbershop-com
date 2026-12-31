@@ -1,0 +1,116 @@
+{
+  "ran": "2026-12-31",
+  "rules": {
+    "folders": 1,
+    "names": 1,
+    "migrations": 1,
+    "shared-state": 1,
+    "tests": 1,
+    "comments": 1,
+    "md-files": 2,
+    "what-stays-as-it-is": 1
+  },
+  "files": {
+    ".agents/Project.md": "24a7b8e08830 md-files:0fa802e33a2c",
+    "README.md": "62934914a9a9",
+    "eslint.config.js": "77fccb9e0718",
+    "middleware.js": "c53c4114be7d",
+    "postcss.config.js": "e32657baf631",
+    "scripts/PrerenderService.js": "4e4326541b40 shared-state:0ba0eb91c5de",
+    "src/App.jsx": "cfbf7af899ec",
+    "src/EntryServer.jsx": "7859fe7ced60",
+    "src/components/bookings/BookLink.jsx": "6c84d0386ad7",
+    "src/components/effects/FadeField.jsx": "5c144948b87f",
+    "src/components/effects/Grain.jsx": "dc66f35caf91",
+    "src/components/effects/HairLayer.jsx": "4c36a57f50a2",
+    "src/components/effects/RazorPointer.jsx": "7b27082d8b40",
+    "src/components/galleries/FadeSpecimen.jsx": "9a514c995da1",
+    "src/components/galleries/Gallery.jsx": "0417333a3fdd",
+    "src/components/hours/StatusPill.jsx": "f2e715a4637b",
+    "src/components/layout/Dock.jsx": "ce3477d2f1e4",
+    "src/components/layout/Footer.jsx": "b9e3161932dc",
+    "src/components/layout/MegaMenu.jsx": "57e5e8be5762",
+    "src/components/layout/Nav.jsx": "053ddab733ad",
+    "src/components/legal/LegalPage.jsx": "1bbf3a378861",
+    "src/components/page-bands/PageHead.jsx": "b5c255bc3cc5",
+    "src/components/page-bands/Reveal.jsx": "92c9f76b4840",
+    "src/components/page-bands/ShaveHeading.jsx": "2a42b63db71e",
+    "src/components/reviews/Figures.jsx": "9608785b636e",
+    "src/components/reviews/ReviewWall.jsx": "3d7dca169149",
+    "src/components/routing/RouteBoundary.jsx": "323c69fa9d71",
+    "src/components/routing/RouteChange.jsx": "ba71ebb2feac",
+    "src/components/routing/RouteFallback.jsx": "56e239c5a406",
+    "src/components/services/ServiceList.jsx": "999572da9dbc",
+    "src/components/shops/Rule.jsx": "41a83560998a",
+    "src/components/visits/VisitBlock.jsx": "a5bb5babad08",
+    "src/constants/galleries/GalleryConstants.js": "8cacff1b3ccf",
+    "src/constants/reviews/ReviewConstants.js": "9c2b30edb657",
+    "src/constants/routes/RouteConstants.js": "ea18189d402f",
+    "src/constants/seo/MetaConstants.js": "a943b0a528d9",
+    "src/constants/shops/ShopConstants.js": "7465ae0fbd15",
+    "src/constants/socials/SocialIconConstants.js": "22031eab2665",
+    "src/context/fields/FieldContext.js": "74a8f9367b50",
+    "src/hooks/hours/useTodayStatus.js": "d1ef0bc27036",
+    "src/hooks/scroll/useInViewport.js": "e7081e076d09",
+    "src/main.jsx": "783f2a0caae8",
+    "src/models/hair/HairStrand.js": "b51691a0d44b",
+    "src/services/fields/RazorWipeService.js": "111f2a3358df",
+    "src/services/graphics/GPUService.js": "4e92673531dc",
+    "src/services/loading/ChunkRecoveryService.js": "0ce9bd288dcf shared-state:74167da2322c",
+    "src/utils/hours/HoursUtility.js": "ce11938c6cb4",
+    "src/views/contact/ContactView.jsx": "e916b3bda70e",
+    "src/views/errors/NotFoundView.jsx": "a24f1a5b89fe",
+    "src/views/home/HomeView.jsx": "4ef24a0293df",
+    "src/views/home/parts/Hero.jsx": "a9892ba907c4",
+    "src/views/privacy/PrivacyView.jsx": "6ad9fd6ddded",
+    "src/views/reviews/ReviewsView.jsx": "168736670fe3",
+    "src/views/services/ServicesView.jsx": "d7939ed9164f",
+    "src/views/shops/ShopView.jsx": "d7d2c0518560",
+    "src/views/terms/TermsView.jsx": "323737f889f6",
+    "src/views/visits/VisitView.jsx": "6518dbc59c0b",
+    "tailwind.config.js": "4dfa34a2ba2d",
+    "vite.config.js": "1d63f0c422e8"
+  },
+  "states": {
+    "middleware pause answer": {
+      "writers": "middleware.js",
+      "guard": "the loss is a pause seen up to 60 s late, which the cache already allows, middleware.js:23",
+      "verdict": "harmless"
+    },
+    "sessionStorage faded:chunk-reload": {
+      "writers": "scripts/PrerenderService.js, src/services/loading/ChunkRecoveryService.js",
+      "guard": "one extra reload, after which the flag is set again, src/services/loading/ChunkRecoveryService.js:26",
+      "verdict": "harmless"
+    },
+    "FieldContext.wipe and wipeRaf": {
+      "writers": "src/services/fields/RazorWipeService.js",
+      "guard": "the running wipe is cancelled before the next starts, src/services/fields/RazorWipeService.js:14",
+      "verdict": "guarded"
+    },
+    "GPUService verdict": {
+      "writers": "src/services/graphics/GPUService.js",
+      "guard": "src/services/graphics/GPUService.js:8",
+      "verdict": "one writer"
+    },
+    "EntryServer routes": {
+      "writers": "src/EntryServer.jsx",
+      "guard": "scripts/PrerenderService.js:29",
+      "verdict": "one writer"
+    },
+    "dist pages": {
+      "writers": "scripts/PrerenderService.js",
+      "guard": "package.json:12",
+      "verdict": "one writer"
+    },
+    "localStorage reporter-console": {
+      "writers": "index.html",
+      "guard": "a debugging switch, last one wins, index.html:132",
+      "verdict": "harmless"
+    }
+  },
+  "kept": {
+    "api": "dc8f9121a7c8"
+  },
+  "misses": [],
+  "seal": "a0e392bf1fba"
+}

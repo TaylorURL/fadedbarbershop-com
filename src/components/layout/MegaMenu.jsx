@@ -10,7 +10,8 @@ import {
   HOURS,
   DIRECTIONS_HREF,
 } from '@constants/shops/ShopConstants.js';
-import useTodayStatus, { formatTime } from '@hooks/hours/useTodayStatus.js';
+import useTodayStatus from '@hooks/hours/useTodayStatus.js';
+import { formatTime } from '@app/utils/hours/HoursUtility.js';
 import BookLink from '@components/bookings/BookLink.jsx';
 
 const OPEN_DELAY = 90;

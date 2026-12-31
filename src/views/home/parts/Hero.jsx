@@ -16,8 +16,8 @@ export default function Hero() {
         Est. {SHOP.established}
       </p>
 
-      {/* The shader carves this same box out of the hair field and hangs the ray
-          fan behind it, so the mark reads as shaved rather than printed. */}
+      {/* The shader carves this same box out of the hair field and lights a halo
+          behind it, so the mark reads as shaved rather than printed. */}
       <div data-fade-mark className="w-[clamp(126px,21vh,240px)]">
         <img
           src="/brand/faded-skull-480.webp"

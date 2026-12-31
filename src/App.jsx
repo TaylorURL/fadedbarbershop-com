@@ -13,7 +13,7 @@ import Footer from '@components/layout/Footer.jsx';
 import SplitRail from '@taylorurl/split-rail';
 import RouteFallback from '@components/routing/RouteFallback.jsx';
 import RouteBoundary from '@components/routing/RouteBoundary.jsx';
-import { loadChunk } from '@app/utils/loading/ChunkRecoveryUtility.js';
+import { loadChunk } from '@app/services/loading/ChunkRecoveryService.js';
 import HomeView from '@views/home/HomeView.jsx';
 
 // Home ships in the first bundle because almost everyone lands there; the rest load on

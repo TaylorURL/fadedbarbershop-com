@@ -1,18 +1,11 @@
 import { useEffect, useState } from 'react';
 import { HOURS } from '@constants/shops/ShopConstants.js';
+import { formatTime } from '@app/utils/hours/HoursUtility.js';
 
 // The shop is in Texas and the visitor may not be, so the status is read in the
 // shop's zone rather than the browser's.
 const TZ = 'America/Chicago';
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-export function formatTime(minutes) {
-  const h24 = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  const suffix = h24 >= 12 ? 'PM' : 'AM';
-  const h = h24 % 12 === 0 ? 12 : h24 % 12;
-  return `${h}:${String(m).padStart(2, '0')} ${suffix}`;
-}
 
 function shopClock() {
   const parts = new Intl.DateTimeFormat('en-US', {

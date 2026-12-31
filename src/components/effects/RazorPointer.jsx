@@ -115,7 +115,6 @@ export default function RazorPointer() {
         </defs>
 
         <g filter="url(#rp-shadow)">
-          {/* Scales first, then the tang and pivot, then the blade over them. */}
           <rect x="74" y="15" width="54" height="14" rx="7" fill="url(#rp-horn)" />
           <rect x="77" y="17.2" width="48" height="1.8" rx="0.9" fill="#c9c1b4" opacity="0.3" />
           <rect x="77" y="26" width="48" height="1.4" rx="0.7" fill="#000" opacity="0.55" />
@@ -125,7 +124,6 @@ export default function RazorPointer() {
           <circle cx="75" cy="22" r="2.6" fill="#dfe4e9" />
           <circle cx="75" cy="22" r="1.05" fill="#3f454b" />
 
-          {/* Blade. Straight spine, edge sweeping up to a rounded point. */}
           <path
             d="M6.8 28.8 C22 30.4 42 30.2 62 28.6 L62 16.4 C42 15.0 22 15.2 6.8 17.0
                C5.0 17.2 5.0 28.6 6.8 28.8 Z"
@@ -143,7 +141,6 @@ export default function RazorPointer() {
             strokeWidth="1.3"
             strokeLinecap="round"
           />
-          {/* The spine, thicker and darker than the face it sits above. */}
           <path
             d="M7.4 16.7 C22.4 14.9 42 14.7 62 16.1"
             stroke="#454b52"

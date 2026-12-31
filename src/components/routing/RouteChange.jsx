@@ -14,8 +14,6 @@ function setTag(selector, attr, value) {
   if (el) el.setAttribute(attr, value);
 }
 
-// A new page arrives cut rather than faded: the field takes a clipper pass, the
-// page starts at the top, and the head catches up with the route.
 export default function RouteChange() {
   const { pathname } = useLocation();
 

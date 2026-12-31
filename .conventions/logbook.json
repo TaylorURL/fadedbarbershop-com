@@ -1,0 +1,26 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 59,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "src/components/effects/RazorPointer.jsx": "review finding 4 accepted; three labels of the shapes below them are gone.",
+    "scripts/PrerenderService.js": "review finding 3 turned down; the live site answers an unknown path with 404 and the Not Found page, as the comment says.",
+    ".agents/Project.md": "review finding 2 accepted; a new route needs an entry in both files.",
+    "src/services/loading/ChunkRecoveryService.js": "review finding 1 accepted; it writes sessionStorage and reloads the page, so it is a service.",
+    "loop": "the rounds were run directly against the three end conditions, without the Ralph script or workers.",
+    "src/components/shops/Rule.jsx": "two views use it, so it stays in components.",
+    "src/constants/routes/RouteConstants.js": "a fixed table of paths and loaders, so it stays in constants though each entry holds a function.",
+    "src/components/effects/FadeField.jsx": "the comments inside the two shader strings are text sent to the graphics card, so they are not judged as comments.",
+    "src/utils/hours/HoursUtility.js": "formatTime takes a number and returns text, so it sits in utils and not in the hook that also uses it.",
+    "api": "Vercel serves each file at the URL its path spells, so api/version.js stays at /api/version.",
+    "eslint.config.js, vite.config.js, tailwind.config.js, postcss.config.js": "each tool looks its config up by this name.",
+    "middleware.js": "Vercel only runs a middleware file by this name at the repo top."
+  },
+  "misses": []
+}
