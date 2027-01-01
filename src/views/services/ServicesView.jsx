@@ -12,7 +12,7 @@ export default function ServicesView() {
       <PageHead
         guard="3"
         kicker="Services"
-        title="Every cut in the book"
+        title="Fades, beards and shaves"
         lead={`Four things, done properly. Tuesday to Thursday runs on appointment and Friday is the walk-in day. An appointment is $${SHOP.bookingFee} for ${SHOP.bookingMinutes} minutes and that covers the first service.`}
       />
       <section className="pb-28 sm:pb-36">

@@ -157,8 +157,47 @@ const inlineSheet = (html) =>
       )
     : html;
 
-const swap = (html, pattern, replacement) =>
-  pattern.test(html) ? html.replace(pattern, replacement) : html;
+// A tag that is missing stops the build, so no page ships with the home page's text.
+const swap = (html, pattern, replacement) => {
+  if (!pattern.test(html)) throw new Error(`index.html has nothing matching ${pattern}`);
+  return html.replace(pattern, () => replacement);
+};
+
+// Formatting may break a long tag across lines, so any whitespace is allowed after `<meta`.
+const swapMeta = (html, attribute, name, content) =>
+  swap(
+    html,
+    new RegExp(`<meta\\s+${attribute}="${name}"[^>]*>`),
+    `<meta ${attribute}="${name}" content="${content}" />`,
+  );
+
+const pageSchema = (route, title) => {
+  const home = `${ORIGIN}/`;
+  const schema =
+    route === '/'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': `${home}#website`,
+          name: 'Faded Barber Shop',
+          url: home,
+          publisher: { '@id': `${home}#shop` },
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: title.split(' | ')[0],
+              item: `${ORIGIN}${route}`,
+            },
+          ],
+        };
+  return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+};
 
 // Greedy on purpose: #root is the last element in body, so the match ends at its
 // own closing tag. The route stamp tells main.jsx which page it may hydrate.
@@ -176,27 +215,14 @@ for (const route of Object.keys(META)) {
   let out = intoRoot(body, route);
   out = out.replace('<!--FONT-PRELOADS-->', [preloadFonts, images].filter(Boolean).join('\n'));
   out = swap(out, /<title>[\s\S]*?<\/title>/, `<title>${meta.title}</title>`);
-  out = swap(
-    out,
-    /<meta name="description"[\s\S]*?\/>/,
-    `<meta name="description" content="${meta.description}" />`,
-  );
-  out = swap(out, /<link rel="canonical"[^>]*\/>/, `<link rel="canonical" href="${href}" />`);
-  out = swap(
-    out,
-    /<meta property="og:title"[\s\S]*?\/>/,
-    `<meta property="og:title" content="${meta.title}" />`,
-  );
-  out = swap(
-    out,
-    /<meta property="og:description"[\s\S]*?\/>/,
-    `<meta property="og:description" content="${meta.description}" />`,
-  );
-  out = swap(
-    out,
-    /<meta property="og:url"[^>]*\/>/,
-    `<meta property="og:url" content="${href}" />`,
-  );
+  out = swap(out, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${href}" />`);
+  out = swapMeta(out, 'name', 'description', meta.description);
+  out = swapMeta(out, 'property', 'og:title', meta.title);
+  out = swapMeta(out, 'property', 'og:description', meta.description);
+  out = swapMeta(out, 'property', 'og:url', href);
+  out = swapMeta(out, 'name', 'twitter:title', meta.title);
+  out = swapMeta(out, 'name', 'twitter:description', meta.description);
+  out = swap(out, /<!--PAGE-SCHEMA-->/, pageSchema(route, meta.title));
 
   // Only this route's chunks: preloading other routes slowed the first paint by
   // 300 ms on a slow connection.
@@ -228,7 +254,8 @@ for (const route of Object.keys(META)) {
   );
   let out = intoRoot(body, null);
   out = out.replace(/<title>[\s\S]*?<\/title>/, '<title>Not Found | Faded Barber Shop</title>');
-  out = out.replace(/<meta name="robots"[^>]*\/>/, '<meta name="robots" content="noindex" />');
+  out = swapMeta(out, 'name', 'robots', 'noindex');
+  out = swap(out, /<!--PAGE-SCHEMA-->/, '');
   out = out.replace('<!--FONT-PRELOADS-->', [preloadFonts, images].filter(Boolean).join('\n'));
   out = inlineSheet(paintFirst(out));
   writeFileSync(join(DIST, '404.html'), out);

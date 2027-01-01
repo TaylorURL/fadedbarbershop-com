@@ -49,7 +49,7 @@ export default function ShopView() {
               src="/brand/faded-logo-lockup.webp"
               srcSet="/brand/faded-logo-lockup.webp 660w"
               sizes="(max-width: 1024px) 70vw, 320px"
-              alt=""
+              alt={`${SHOP.name} logo`}
               width="660"
               height="987"
               loading="lazy"

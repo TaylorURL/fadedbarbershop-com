@@ -58,6 +58,15 @@ export default function Footer({ children }) {
             ))}
             <li className="flex items-baseline gap-3">
               <span className="spec text-[9px] text-bone-100/30">·</span>
+              <Link
+                to={ROUTES.contact}
+                className="spec text-[10px] text-bone-100/70 transition-colors hover:text-bone-50"
+              >
+                Contact
+              </Link>
+            </li>
+            <li className="flex items-baseline gap-3">
+              <span className="spec text-[9px] text-bone-100/30">·</span>
               <a
                 href={DIRECTIONS_HREF}
                 target="_blank"
