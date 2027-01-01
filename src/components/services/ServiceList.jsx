@@ -2,6 +2,8 @@ import { SERVICES, SHOP } from '@constants/shops/ShopConstants.js';
 import Reveal from '@components/page-bands/Reveal.jsx';
 
 export default function ServiceList({ detailed = false }) {
+  // The services page lists these right under its h1; on the home page they sit under an h2.
+  const Name = detailed ? 'h2' : 'h3';
   return (
     <>
       <ul>
@@ -11,9 +13,9 @@ export default function ServiceList({ detailed = false }) {
               <span className="spec text-xl text-bone-100/30 transition-colors duration-500 group-hover:text-rust-ember sm:text-3xl">
                 {service.guard}
               </span>
-              <h3 className="font-head text-2xl font-[700] uppercase text-bone-50 sm:text-[2rem]">
+              <Name className="font-head text-2xl font-[700] uppercase text-bone-50 sm:text-[2rem]">
                 {service.name}
-              </h3>
+              </Name>
               <p className="col-start-2 text-sm leading-relaxed text-bone-100/70 sm:col-start-3">
                 {detailed ? service.long : service.detail}
               </p>

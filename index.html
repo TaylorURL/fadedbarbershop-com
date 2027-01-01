@@ -48,18 +48,15 @@
         "@type": "HairSalon",
         "@id": "https://faded-barbershop.com/#shop",
         "name": "Faded Barber Shop",
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://faded-barbershop.com/#org",
-          "name": "Faded Barber Shop",
-          "url": "https://faded-barbershop.com/",
-          "logo": "https://faded-barbershop.com/og-card.jpg",
-          "telephone": "+1-936-402-4637"
-        },
+        "logo": "https://faded-barbershop.com/icon-512.png",
         "founder": { "@type": "Person", "name": "Samantha Taylor" },
         "employee": { "@type": "Person", "name": "Samantha Taylor", "jobTitle": "Barber" },
         "currenciesAccepted": "USD",
-        "areaServed": { "@type": "City", "name": "Liberty", "containedInPlace": "Texas" },
+        "areaServed": {
+          "@type": "City",
+          "name": "Liberty",
+          "containedInPlace": { "@type": "State", "name": "Texas" }
+        },
         "description": "Barber shop in Liberty, Texas offering fades, beard work and straight razor shaves.",
         "url": "https://faded-barbershop.com/",
         "telephone": "+1-936-402-4637",
@@ -115,6 +112,7 @@
         ]
       }
     </script>
+    <!--PAGE-SCHEMA-->
     <script>
       (function () {
         var endpoint = 'https://sunday.tail1f78d7.ts.net/report';

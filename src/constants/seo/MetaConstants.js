@@ -34,6 +34,14 @@ export const META = {
     description:
       'Phone, address, directions and booking for Faded Barber Shop, 929 Main St Suite B, Liberty, TX 77575.',
   },
-  [ROUTES.privacy]: { title: `Privacy | ${SUFFIX}`, description: 'How this site handles data.' },
-  [ROUTES.terms]: { title: `Terms | ${SUFFIX}`, description: 'Terms for using this site.' },
+  [ROUTES.privacy]: {
+    title: `Privacy | ${SUFFIX}`,
+    description:
+      'What the Faded Barber Shop website collects, which is no names, emails or tracking cookies, and who handles booking details and server logs.',
+  },
+  [ROUTES.terms]: {
+    title: `Terms | ${SUFFIX}`,
+    description:
+      'Terms for the Faded Barber Shop website in Liberty, Texas: changes to hours and prices, appointments booked through TheCut, and walk-in days.',
+  },
 };
